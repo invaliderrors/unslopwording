@@ -1,67 +1,66 @@
 # Before and after
 
-Each pair shows the habit being removed. The "after" keeps every fact and drops everything else.
+Each pair removes one habit and keeps every fact. The examples come from different kinds of product. When you rewrite, use your own product's nouns, numbers and states.
 
 ## Headings
 
 | Before | After | Habit |
 |---|---|---|
-| Welcome back, Sam! 👋 | Claims | greeting, emoji |
-| Your claims, supercharged 🚀 | Claims | hype, emoji |
-| Ready to send your batch? | Send batch B-2026-0150 | rhetorical question |
-| Unlock powerful insights | Why claims were refused | hype |
-| Batches — reimagined | Batches | em-dash punchline |
-| Everything You Need To Manage Claims | Claims | title case, puffery |
+| Welcome back, Sam! 👋 | Inbox | greeting, emoji |
+| Your projects, supercharged 🚀 | Projects | hype, emoji |
+| Ready to publish your post? | Publish "Spring launch notes" | rhetorical question |
+| Unlock powerful insights | Where your traffic comes from | hype |
+| Invoicing — reimagined | Invoices | em-dash punchline |
+| Everything You Need To Manage Your Team | Team | title case, puffery |
+| Need help? | Help | rhetorical question |
 
-## Buttons
+## Buttons and links
 
 | Before | After |
 |---|---|
-| Let's Go! | Send 17 claims |
-| Submit | Save member ID |
-| Get started | Add your first patient |
-| Confirm | Remove from batch |
-| Learn more | How batches are numbered |
-| Click here to view | Open batch B-2026-0150 |
+| Let's Go! | Create project |
+| Submit | Save changes |
+| Get started | Add your first product |
+| Confirm | Delete board |
+| Learn more | How billing works |
+| Click here to view | View invoice INV-2041 |
+| Yes, I'm sure | Cancel subscription |
+| Unlock Pro 🚀 | Upgrade to Pro |
 
 ## Body and helper text
 
-**Before:** Our intuitive batch system seamlessly streamlines your workflow, making claim submission easier than ever.
-**After:** A batch is the set of claims you send to the clearinghouse together. Each batch gets its own number.
-
-**Before:** Simply click the button below to easily resubmit your claims!
-**After:** Fix each claim, then put the fixed ones in a new batch.
-
-**Before:** It's not just a list — it's your command center for every claim.
-**After:** Every claim that's ready to send, oldest first.
-
-**Before:** Track, manage, and optimize your revenue cycle.
-**After:** See what each payer owes and what's overdue.
-
-**Before:** Please note that it's important to ensure the member ID is entered correctly in order to avoid potential rejections.
-**After:** Enter the member ID exactly as it's printed on the card. The clearinghouse refuses IDs with stray characters.
+- **Before:** Our intuitive dashboard seamlessly streamlines your workflow, making team management easier than ever.
+  **After:** See who is working on what, and what's overdue.
+- **Before:** Simply click the button below to easily export your data!
+  **After:** Exports include every order from the selected dates, as a CSV file.
+- **Before:** It's not just a to-do list — it's your command center for getting things done.
+  **After:** Your tasks across every project, due soonest first.
+- **Before:** Track, manage, and optimize your spending.
+  **After:** See what you spent this month, by category.
+- **Before:** Please note that it's important to ensure your password is strong in order to keep your account secure.
+  **After:** Use at least 12 characters. Longer is stronger.
+- **Before:** Our cutting-edge AI-powered search effortlessly surfaces the content you need.
+  **After:** Search by title, author or any word in the document.
 
 ## Errors
 
-**Before:** Oops! Something went wrong. Please try again later.
-**After:** The claims couldn't be moved to a new batch. Nothing has been changed. Try again.
-
-**Before:** Invalid input!
-**After:** Enter a date like 12/31/2026.
-
-**Before:** We're sorry for any inconvenience. An unexpected error has occurred.
-**After:** The clearinghouse didn't answer. Nothing was sent. Try again in a few minutes.
-
-**Before:** Uh-oh! Looks like you don't have access to this.
-**After:** You need permission to send claims. Ask a billing manager.
+- **Before:** Oops! Something went wrong. Please try again later.
+  **After:** Couldn't save the draft. Your changes are still here. Try again.
+- **Before:** Invalid input!
+  **After:** Enter a date like 31/12/2026.
+- **Before:** We're sorry for any inconvenience. An unexpected error has occurred.
+  **After:** The payment service didn't respond. Nothing was charged. Try again in a few minutes.
+- **Before:** Uh-oh! Looks like you don't have access to this.
+  **After:** Only admins can change billing. Ask Sam Lee for access.
+- **Before:** File upload failed!
+  **After:** "report.pdf" is 48 MB. Upload files up to 25 MB.
 
 ## Empty states
 
-**Before:** It's quiet in here… 🦗 Nothing to see yet!
-**After:** No claims are waiting to be sent. Claims appear here once their coding is approved.
-
-**Before:** No results found. Try adjusting your search or filters to find what you're looking for.
-**After:** No claims match "Smith" in Returned. [Clear filters]
+- **Before:** It's quiet in here… 🦗 Nothing to see yet!
+  **After:** No invoices yet. Invoices appear here once you bill a client. [Create invoice]
+- **Before:** No results found. Try adjusting your search or filters to find what you're looking for.
+  **After:** No orders match "blue mug" in Shipped. [Clear filters]
 
 ## Confirmations
 
@@ -71,25 +70,46 @@ Each pair shows the habit being removed. The "after" keeps every fact and drops 
 - Buttons: Yes / No
 
 **After:**
-- Title: Remove CLM-302 from this batch?
-- Body: It goes back to Assembled so it can join a later batch. Nothing is sent.
-- Buttons: Remove from batch / Cancel
+- Title: Delete the "Q3 plan" board?
+- Body: The board and its 24 cards are deleted for everyone. This can't be undone.
+- Buttons: Delete board / Cancel
 
 ## Toasts and progress
 
 | Before | After |
 |---|---|
-| Success! Your changes have been saved. 🎉 | Member ID saved |
-| All done! You're all set. | 17 claims moved to B-2026-0150 |
-| Hang tight, we're working our magic… | Sending 17 claims… |
-| Almost there! | Reading the payer list… |
+| Success! Your changes have been saved. 🎉 | Changes saved |
+| All done! You're all set. | Invoice sent to Acme Ltd |
+| Hang tight, we're working our magic… | Generating report… |
+| Almost there! | Uploading 3 of 5 files… |
+| Woohoo! Task completed! | Task done · Undo |
 
-## Spanish
+## Onboarding and emails
 
-| Antes | Después |
+- **Before:** Welcome aboard! 🎉 We're so excited to have you. Let's get you set up!
+  **After:** Step 1 of 3: Add your company name. It appears on your invoices.
+- **Before (subject):** 🚀 Exciting news! Your order is on its way!
+  **After (subject):** Your order #4821 has shipped
+- **Before:** Just a friendly reminder that your trial is ending soon. Don't miss out!
+  **After:** Your trial ends on March 3. Add a payment method to keep your projects.
+
+## CLI
+
+| Before | After |
 |---|---|
-| ¡Ups! Algo salió mal. | No se pudo crear el lote. No se ha cambiado nada. |
-| ¡Bienvenido de nuevo! 👋 | Reclamaciones |
-| Comencemos | Agrega tu primer paciente |
-| Potencia tu flujo de trabajo sin esfuerzo | Cambia varias reclamaciones a la vez |
-| Lamentamos las molestias. Por favor, inténtelo más tarde. | La cámara de compensación no respondió. No se envió nada. Inténtelo de nuevo en unos minutos. |
+| 🚀 Successfully completed the build process! | Built 14 pages in 2.1s |
+| Oops! Something went wrong while loading the config. | Config not found at ./app.toml. Run `app init` to create one. |
+
+## Other languages
+
+| Language | Before | After |
+|---|---|---|
+| es | ¡Ups! Algo salió mal. | No se pudo guardar el borrador. Tus cambios siguen aquí. |
+| es | ¡Bienvenido de nuevo! 👋 | Bandeja de entrada |
+| es | Potencia tu flujo de trabajo sin esfuerzo | Edita varias tareas a la vez |
+| fr | Oups ! Une erreur s'est produite. | Impossible d'enregistrer le brouillon. Vos modifications sont conservées. |
+| fr | Libérez tout le potentiel de votre équipe | Voyez qui travaille sur quoi |
+| de | Hoppla! Etwas ist schiefgelaufen. | Der Entwurf konnte nicht gespeichert werden. Ihre Änderungen sind noch da. |
+| de | Entdecken Sie nahtlose Zusammenarbeit | Gemeinsam an Dokumenten arbeiten |
+| pt | Ops! Algo deu errado. | Não foi possível salvar o rascunho. Suas alterações continuam aqui. |
+| pt | Eleve sua produtividade a outro nível | Edite várias tarefas de uma vez |

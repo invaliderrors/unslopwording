@@ -1,110 +1,122 @@
 # Rules per element
 
-Each kind of string has one job. Write it for that job and nothing else.
+Each kind of string has one job. Write it for that job and nothing else. The examples come from different kinds of product: swap in your product's own nouns.
 
 ## Buttons and links
 
-- **Verb plus object, in 1–4 words:** "Save member ID", "Send 17 claims", "Remove from batch", "Export CSV".
-- **Say what will happen, not what the user is doing:** "Create batch", not "I'm done".
-- Add the count when it changes what happens: "Send 1 claim" or "Send 17 claims".
-- One primary action per area. The secondary action is a different verb, not a softer version of the same one ("Save" beside "Save and close" is fine; "Continue" beside "Next" is not).
-- Destructive actions say exactly what they destroy: "Delete draft", not "Delete" next to three different things.
-- Use sentence case, with no period, emoji or exclamation mark.
-- **Links say where they go:** "Open the payer directory", "How batches are numbered". Never "Click here", "Learn more" alone, or "here".
-- A disabled button gets a reason nearby ("Fix the member ID first"), not just a greyed-out label.
+- **Verb plus object, in 1–4 words:** "Save address", "Send invoice", "Delete 3 files", "Export CSV", "Invite member".
+- **Say what will happen, not how the person feels:** "Publish post", not "I'm ready".
+- **Add the count when it changes what happens:** "Archive 1 task", "Archive 12 tasks".
+- **One primary action per area.** The secondary action is a different verb, not a softer version of the same one. "Save" beside "Save and close" is fine; "Continue" beside "Next" is not.
+- **Destructive actions say exactly what they destroy:** "Delete draft", not a bare "Delete" sitting next to three different things.
+- **Formatting:** sentence case, no period, no emoji, no exclamation mark.
+- **Links say where they go:** "Billing settings", "How refunds work". Never "Click here", "Learn more" on its own, or "here".
+- **A disabled button gets a reason nearby** ("Add a payment method first"), not just a greyed-out label.
 
 ## Page titles and headings
 
-- Name the place or the thing: "Claims", "Batch B-2026-0149", "Member ID".
-- A heading may state the situation when that is the point of the section: "29 claims didn't go through".
-- No greetings, questions, slogans or exclamation marks. One line.
-- A subtitle adds what the title can't: a count, a date, the next step. If it repeats the title in other words, delete it.
+- **Name the place or the thing:** "Orders", "Invoice INV-2041", "Notifications".
+- **A heading may state the situation** when that is the point of the section: "3 payments failed".
+- **No greetings, questions, slogans or exclamation marks.** One line.
+- **A subtitle adds what the title can't:** a count, a date or the next step. If it repeats the title in other words, delete it.
 
-## Body text and helper text
+## Body and helper text
 
-- One or two short sentences. Lead with what matters to the reader now.
-- Explain why only when it changes what they will do.
-- Use "you" for the reader. Use "we" sparingly, and only for the company doing something real ("We email you when it's sent"). Avoid "our platform".
-- Write numbers as digits, with the units the product uses everywhere.
+- **One or two short sentences.** Lead with what matters to the reader now.
+- **Explain why only when it changes what they'll do.**
+- **"You" is the reader.** Use "we" sparingly, and only for the company doing something real ("We email you when it ships"). Avoid "our platform" and "our solution".
+- **Numbers are digits**, with the same units and formats everywhere in the product.
 
 ## Empty states
 
-1. What would be here: "No claims are waiting to be sent."
-2. Why it is empty, if that is not obvious: "Claims appear here once their coding is approved."
-3. The one action that fills it, if the person can take one: a button "Approve coding".
+1. **What would be here:** "No invoices yet."
+2. **Why it's empty, if that isn't obvious:** "Invoices appear here once you bill a client."
+3. **The one action that fills it, if the person can take one:** a button, "Create invoice".
 
-No illustrations-with-jokes copy ("It's lonely in here…", "Nothing to see here 👀"). A filter that matches nothing says so and offers "Clear filters".
+No illustrations-with-jokes copy ("It's lonely in here…", "Nothing to see here 👀"). A search or filter that matches nothing says so, repeats the query, and offers "Clear filters".
 
 ## Errors and warnings
 
-Say what happened, then what to do. Add why only if it helps them act.
+Say what happened, then what to do. Add why only if it helps the person act.
 
-- "The batch couldn't be created. Nothing has been changed. Try again, or contact support with code E-1042."
-- "The clearinghouse refused the member ID because it has a ` in it. Remove it and send again."
+- "Your card was declined. Nothing was charged. Try another card or contact your bank."
+- "The file is 48 MB. Upload files up to 25 MB."
+- "Couldn't save the draft. Your changes are still here. Try again."
+- "The report couldn't be generated. Try again, or contact support with code E-1042."
 
 Rules:
-- Specific beats generic. If the code knows the field, name the field.
-- Don't blame the user ("You entered an invalid date"). Describe the fix ("Enter a date like 12/31/2026").
-- No "Oops", "Uh-oh", "Whoops", humour or apology theatre. One plain "Sorry" is fine only for a real outage the product caused.
-- Say whether anything was saved, sent or charged. After a failure that is the first thing people want to know.
-- Never show a raw exception, stack trace or vendor reply to an end user. Show the stable error code if the product has one, for support.
-- **Validation messages:**
-  - Sit next to the field.
-  - Use the field's own label: "Enter the member ID".
-  - Appear when the field is checked, not all at once on load.
+- **Specific beats generic.** If the code knows the field or the limit, name it.
+- **Don't blame the person** ("You entered an invalid date"). Describe the fix: "Enter a date like 31/12/2026".
+- **No "Oops", "Uh-oh", "Whoops", humour or apology theatre.** One plain "Sorry" is fine for a real outage the product caused.
+- **Say whether anything was saved, sent or charged.** After a failure it's the first thing people want to know.
+- **Never show raw exceptions**, stack traces or third-party replies. Show a stable error code, if the product has one, for support.
+- **Validation:**
+  - next to the field, using the field's label: "Enter your email";
+  - shown when the field is checked, not all at once on load;
+  - one problem at a time per field.
+- **Permissions:** say who can do it or how to get access: "Only workspace admins can change billing. Ask Sam Lee."
+- **Offline and timeouts:** say what didn't happen and whether it will retry: "You're offline. Changes will sync when you reconnect."
 
 ## Confirmation dialogs
 
-- **Title:** the question, with its object. "Make a new batch with 17 claims?", "Remove CLM-302 from this batch?"
-- **Body:** what changes, what doesn't, and whether it can be undone. "They leave batch B-2026-0149 and go into a new batch, which opens ready to send. Nothing is sent until you send it." List the affected items if there are few.
-- **Confirm button:** the title's verb ("Make the batch", "Remove from batch"). Never "OK", "Yes", "Confirm" or "Continue".
-- **Cancel:** "Cancel". Never "No", "Never mind" or "Maybe later".
-- Ask for a typed reason only when the action is audited, and say why in the field label.
+- **Title:** the question with its object: "Delete the 'Q3 plan' board?", "Cancel your subscription?"
+- **Body:** what changes, what doesn't, and whether it can be undone. "The board and its 24 cards are deleted for everyone. This can't be undone." List the affected items when there are few.
+- **Confirm button:** the title's verb, e.g. "Delete board", "Cancel subscription". Never "OK", "Yes", "Confirm" or "Continue".
+- **Cancel button:** "Cancel", or "Keep subscription" when "Cancel" would be ambiguous. Never "No", "Never mind" or "Maybe later".
+- **Ask for typed confirmation or a reason only for serious, audited actions**, and say why in the field label.
 
 ## Success messages and toasts
 
-- What was done, with the object: "Member ID saved", "17 claims moved to B-2026-0150".
-- No "Success!", "Done!", "All set!", "Great!" or emoji.
-- If there is a next step, the toast links to it ("Open batch"). Otherwise it says nothing more.
-- Partial success says both halves: "16 claims moved. 1 stayed in B-2026-0149 because it isn't ready."
+- **What was done, to what:** "Invoice sent to Acme Ltd", "3 tasks archived".
+- **No "Success!", "Done!", "All set!", "Great!" or emoji.**
+- **Link the next step if there is one** ("View invoice", "Undo"). Otherwise stop.
+- **Partial success says both halves:** "11 files uploaded. 1 was too large to upload."
 
 ## Loading and progress
 
-- Name the work: "Loading claims…", "Sending 17 claims…", "Reading the payer list…".
-- For long work, say what the person can do meanwhile, or how long it takes, if known.
-- No "Hang tight", "Almost there", "Working our magic" or "Just a moment".
-- The ellipsis is fine here, and only here: it means "in progress".
+- **Name the work:** "Loading orders…", "Uploading 3 files…", "Generating report…".
+- **For long work, say how long or what the person can do meanwhile:** "This takes about a minute. You can leave this page."
+- **No "Hang tight", "Almost there", "Working our magic" or "Just a moment".**
+- **The ellipsis belongs here, and only here.** It means "in progress".
 
 ## Forms
 
-- **Labels** are nouns in sentence case: "Member ID", "Date of service". No colon, no question.
-- **Placeholders** show a format example, not instructions and not the label again: "12/31/2026", "W123456789". Never put required information only in a placeholder.
-- **Helper text** under a field says the rule the field enforces: "Letters and numbers only, as printed on the card."
-- **Required and optional:** mark whichever is rarer on the form, and do it consistently.
-- **The submit button** names the outcome: "Save coverage", not "Submit".
+- **Labels are nouns in sentence case:** "Email", "Billing address", "Start date". No colon, no question.
+- **Placeholders show a format example**, not instructions and not the label again: "name@company.com", "31/12/2026". Never put required information only in a placeholder.
+- **Helper text states the rule the field enforces:** "At least 12 characters".
+- **Required and optional:** mark whichever is rarer on the form, the same way everywhere.
+- **The submit button names the outcome:** "Create account", "Save changes", not "Submit".
 
 ## Tooltips
 
-- One short phrase or sentence that adds information the label lacks.
-- Never repeat the label ("Export — Export the data").
-- Never hide essential instructions in a tooltip; they are unreachable on touch.
+- **One short phrase or sentence** that adds what the label can't.
+- **Never repeat the label** ("Export: Export the data").
+- **Never hide essential instructions in a tooltip.** Tooltips can't be reached on touch screens.
 
 ## Onboarding and setup
 
-- Each step names the task and why it's needed now: "Connect the clearinghouse. Claims can't be sent until it is."
-- Show progress as fact: "Step 2 of 4".
-- No "Let's get you set up!", "Welcome aboard!", "We're so excited to have you".
-- Don't pitch features the person already chose.
+- **Each step names the task and why it's needed now:** "Connect your bank. Payments can't be matched until you do."
+- **Show progress as fact:** "Step 2 of 4".
+- **No "Let's get you set up!", "Welcome aboard!" or "We're so excited to have you".**
+- **Don't pitch features the person already chose.**
+- **Let them skip what is optional, and say so:** "Skip for now".
 
-## Notifications and emails sent by the product
+## Notifications, emails and push messages
 
-- The subject or title says what happened and to what: "Batch B-2026-0150 was sent".
-- The first line holds the fact. Then any action, then the link.
-- Include no PHI or personal data the channel shouldn't carry.
+- **The title or subject says what happened, to what:** "Your order #4821 has shipped", "Sam assigned you 'Fix login bug'".
+- **The first line holds the fact.** Then any action, then the link.
+- **No "Exciting news!", "Just a friendly reminder" or "Don't miss out!"**
+- **Never include sensitive data the channel shouldn't carry:** health, financial or credential details.
+
+## CLI and developer-facing output
+
+- **Messages state the result or the problem and the next command:** "Config not found at ./app.toml. Run `app init` to create one."
+- **No "🚀 Successfully completed!" banners.** "Built 14 pages in 2.1s" is enough.
+- **Errors name the input that failed**, and exit with a non-zero code.
 
 ## Numbers, dates and status
 
-- Use one format per screen for money, dates and counts.
-- Prefer the exact count to "several", "many" or "some".
-- **Relative time** ("2 hours ago") for recent events. **Absolute dates** for anything a person will quote or compare.
-- **Status words** come from the product's own state names, shown consistently. Don't paraphrase "RETURNED" as "bounced", "failed" and "rejected" on different screens.
+- **One format per product** for money, dates and counts, following the locale.
+- **The exact count beats "several", "many" or "some".**
+- **Relative time ("2 hours ago") for recent events.** Absolute dates for anything people quote, compare or audit.
+- **Status words come from the product's own states, shown the same way everywhere.** Don't call the same state "failed", "rejected" and "bounced" on different screens.

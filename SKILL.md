@@ -1,118 +1,188 @@
 ---
 name: unslopwording
-description: Rewrites the words on a screen so they stop sounding AI-written and read like a person who knows the product wrote them. Finds every string the screen shows (message catalogues, JSX text, labels, placeholders, toasts, errors, empty states, dialogs, aria labels), scans them for AI-slop wording, then rewrites them in plain, specific language without breaking placeholders, plurals or translations. Use for "/unslopwording <screen>", "unslop the copy", "fix the wording", "this text sounds like AI", "make the copy natural", or when UI text shows tells like "Oops!", "Seamlessly", "Unlock", "Effortlessly", "Welcome back! 👋", "It's not just X, it's Y", "Let's get started", exclamation marks, em-dash punchlines or hype words.
+description: Rewrites the words in a product's interface so they stop sounding AI-written and read like a person who knows the product wrote them. Works on any project and stack (web, mobile, desktop, CLI, emails): it finds every string a screen or area shows, whether in translation files or in code, scans them for AI-slop wording, and rewrites them in plain, specific language without breaking placeholders, plurals or translations. Use for "/unslopwording <screen or area>", "unslop the copy", "fix the wording", "this text sounds like AI", "make the copy natural", "rewrite the microcopy", or when interface text shows tells like "Oops!", "Seamlessly", "Unlock", "Effortlessly", "Welcome back! 👋", "It's not just X, it's Y", "Let's get started", exclamation marks, em-dash punchlines or hype words.
 ---
 
 # Unslop wording
 
-AI-written interface text fails in the same predictable ways. It sells instead of tells, it cheers at the user, it hedges, it says everything in threes, and it uses words nobody says out loud ("seamless", "leverage", "elevate", "empower"). The result reads like a brochure stapled onto a tool.
+AI-written interface text fails in the same predictable ways:
+- it sells instead of tells;
+- it cheers at the user;
+- it hedges and pads;
+- it says everything in threes;
+- it uses words nobody says out loud: seamless, leverage, elevate, empower.
 
-Unslopping the wording keeps what each string is for and changes how it says it. Every string ends up telling the reader what this is, what happened, or what to do next, in the words they would use themselves.
+The result reads like a brochure stapled onto a tool.
 
-**The test for every string:** would a calm colleague who knows this product say it out loud, to the person using it, in this moment? If not, rewrite it.
+Unslopping keeps what each string is for and changes how it says it. Every string ends up telling the reader what this is, what happened, or what to do next, in the words they would use themselves.
 
-This skill only changes words. It does not change layout, colour, features or behaviour. Pair it with a visual unslop skill if the screen needs both.
+**The test for every string:** would a calm colleague who knows this product say it out loud, to the person using it, at this moment? If not, rewrite it.
 
-## Run it
+This skill changes words only. It does not touch layout, colour, features or behaviour.
 
-`/unslopwording <screen or area>`. Examples: `/unslopwording batch screen`, `/unslopwording onboarding`, `/unslopwording src/features/claims`.
+## Usage
 
-1. **Find the screen and every string it shows.**
-   - Locate the component(s) that render the screen and follow their imports one level down (forms, dialogs, empty states, toasts they raise).
-   - Find where the text lives:
-     - a message catalogue (`messages/*.json`, `locales/**`, `i18n/**`, `*.po`, `*.strings`, `*.arb`), then note the namespace(s) the screen reads (`useTranslations("x")`, `t("x.y")`, `$t`, `i18n.t`, `<FormattedMessage id>`);
-     - or literals in code: JSX text, `title=`, `placeholder=`, `aria-label=`, `alt=`, `label:`, toast and error calls, constants.
-   - Include the text people only see sometimes: errors, empty states, loading text, confirmation dialogs, disabled-button hints, tooltips, validation messages and success toasts. That is where slop concentrates.
-   - List every locale the product ships. Every string you change, you change in all of them.
+```
+/unslopwording <screen, area, folder or file>
+/unslopwording checkout
+/unslopwording settings > billing
+/unslopwording src/features/onboarding
+/unslopwording locales/en.json
+/unslopwording audit dashboard        # report only, change nothing
+```
 
-2. **Scan.** Run the scanner over the files, scoped to the screen's namespace when there is a catalogue:
-   ```bash
-   node <skill folder>/scripts/scan-copy.mjs <files or dirs> [--key <namespace>] [--lang en|es]
-   ```
-   It prints each suspicious string with where it lives and why it was flagged. It is a first pass, not a verdict. It misses tone problems and flags a few fine strings. Then read every string yourself against [references/patterns.md](references/patterns.md).
+With no target, ask which screen or area to work on. Never rewrite a whole app unasked.
 
-3. **Audit.** Write one line per problem: the key or file:line, the current text, and the pattern it falls into. Group by pattern so the person sees the habit, not just the instances.
+## Workflow
 
-4. **Decide how much to change.**
-   - **Heavy slop** (hype, cheering, hedging, threes across many strings): rewrite the screen's copy as a whole, using the rules for each kind of element in [references/ui-copy.md](references/ui-copy.md).
-   - **Light slop** (mostly plain with a few tells): fix only the flagged strings and leave the voice alone.
-   - **Clean:** say so. Suggest at most two or three small changes, and change nothing unless the person agrees.
-   - If the person asked only for an audit, stop here and show it.
+### 1. Learn the product's voice and nouns
 
-5. **Rewrite.** Apply the rules below and the per-element rules. Use the facts the screen and the code already have (counts, names, statuses, what the button actually does). Never invent a fact, a number or a promise to make a sentence read better. Before/after pairs to calibrate against are in [references/examples.md](references/examples.md).
+Before judging any word, read what the project already decided:
+- **Style guides:** `CONTENT.md`, `VOICE.md`, `STYLE.md`, `docs/**/content*`, `docs/**/voice*`, `docs/**/writing*`, `*.md` files that mention tone, voice or copy. A `README` or `AGENTS.md` / `CLAUDE.md` section about wording counts too.
+- **Glossary:** the product's own nouns and status names, taken from the UI, the domain model and the database enums. Write down the 10–20 nouns this area uses; rewrites must use them, one word per concept.
+- **The register already in use:** formal or casual; "you" or "your"; tú or usted, du or Sie; how the product refers to itself.
+- **House conventions:** sentence case or title case, quote style, date and number formats, and whether em dashes are part of the established style.
 
-6. **Keep everything wired.**
-   - Placeholders stay exactly as they are: `{count}`, `{name}`, `%s`, `{{x}}`, `$1`.
-   - ICU structure stays valid: `{count, plural, one {…} other {…}}`, `select` and `=0`. Every branch is rewritten, not just `other`.
-   - Rich-text tags stay with their content: `<link></link>`, `<b>`, `<mono>`.
-   - Every locale gets the same change in its own natural wording, not a word-for-word translation. Keep the register each locale already uses (tú or usted, du or Sie).
-   - Keys stay. If a key's meaning changes, rename it everywhere it is used, or leave the key and change only the value.
-   - Search the tests, e2e specs, snapshots and stories for the old text and update them. A test that finds a button by its label breaks when the label changes.
+Where the project has a deliberate voice, keep it and remove only the generic AI tells inside it. Playful is fine; generic is not. The project's own written rules win over this skill.
 
-7. **Check.**
-   - Run the scanner again: nothing it flags should remain unless you can say why it is right.
-   - Validate JSON and ICU syntax, and run the project's copy, lint and unit test gates.
-   - Read the screen top to bottom, out loud if you can. Each string should make sense on its own, and the strings should not repeat each other.
+### 2. Find every string the target shows
 
-8. **Report** a short before/after table of the strings that changed, grouped by pattern. Then list anything you left alone on purpose and any fact you need from the person (for example "is '10,000+ practices' real?").
+- Locate the code that renders the target and follow its imports one level down: dialogs, forms, empty states, the toasts and errors it raises, and the emails or notifications it sends.
+- Find where the text lives. Translation files can be:
+  - **Web:** JSON (`messages/*.json`, `locales/**`, `i18n/**`, `*.arb`), YAML (`config/locales/*.yml`, Rails), Fluent `.ftl`.
+  - **Server and desktop:** gettext `.po`/`.pot`, Java `.properties`, .NET `.resx`.
+  - **Native:** Apple `.strings`, `.stringsdict`, `.xcstrings`; Android `res/values*/strings.xml`.
+  - **Translation exchange:** XLIFF `.xlf`.
+
+  Note which namespace or keys the target reads: `t("x.y")`, `useTranslations("x")`, `$t`, `i18n.t`, `<FormattedMessage id>`, `NSLocalizedString`, `R.string.x`, `gettext("…")`.
+- With no translation files, the text is in code: JSX/template text, `title`, `placeholder`, `aria-label`, `alt` and `label` attributes, toast and alert calls, validation messages, thrown user-facing errors, constants and CLI output.
+- Include the strings people see only sometimes: errors, validation, empty states, loading, confirmations, disabled-button reasons, tooltips, success messages, permission screens and 404/500 pages. That is where slop concentrates.
+- List every locale the project ships. Every string you change, you change in all of them.
+
+### 3. Scan
+
+```bash
+node <skill folder>/scripts/scan-copy.mjs <files or dirs> [--key <namespace>] [--lang <code>]
+```
+
+The scanner reads every format above, plus string literals in common source languages. It takes the language of each file from its path. It prints each suspicious string, where it lives, and why. Hits come in two levels:
+- `-` **flag:** clear slop to fix.
+- `?` **check:** worth a look and often fine, such as proper names in title case or a house em-dash style.
+
+It is a first pass: it misses tone problems and catches some fine strings. Then read every string yourself against [references/patterns.md](references/patterns.md).
+
+### 4. Audit
+
+Write one line per problem: the key or `file:line`, the current text, and the pattern it falls into. Group the lines by pattern, so the person sees the habit and not just the instances. If the person asked for an audit only, stop here.
+
+### 5. Decide how much to change
+
+- **Heavy slop** (hype, cheering, hedging and threes across many strings): rewrite the target's copy as a whole, using [references/ui-copy.md](references/ui-copy.md) for each kind of element.
+- **Light slop** (mostly plain, with a few tells): fix only the flagged strings and keep the voice.
+- **Clean:** say so, suggest at most two or three small changes, and change nothing unless the person agrees.
+
+### 6. Rewrite
+
+- Apply the core rules below and the rules for each element.
+- Use the facts the screen and code already have: counts, names, states, what the button actually does.
+- Never invent a fact, a number, a feature or a promise to make a sentence read better.
+- Calibrate against [references/examples.md](references/examples.md).
+- For a language other than English, write natively in it. Don't translate the English rewrite word for word. See the language sections in [references/patterns.md](references/patterns.md#other-languages).
+
+### 7. Keep everything wired
+
+- **Placeholders stay byte-for-byte:** `{count}`, `{name}`, `%s`, `%1$s`, `%@`, `{{x}}`, `$1`, `:name`, `%{name}`, `{$var}`.
+- **ICU and plural structure stays valid:** `{count, plural, one {…} other {…}}`, `select`, `=0`, `.stringsdict` and `<plurals>`. Rewrite every branch, not only `other`.
+- **Markup stays with its words:** rich-text tags (`<link></link>`, `<b>`), HTML entities and escapes (`\n`, `\'`, `&amp;`).
+- **Keys and IDs stay.** If a key's meaning changes, rename it everywhere it is used, or keep the key and change only the value.
+- **Every locale gets the change**, in its own natural wording and in the register it already uses.
+- **Find the old text in tests and update it:** unit, e2e, snapshots, stories, screenshots and docs. A test that finds a button by its label breaks when the label changes.
+- **Watch the length:** buttons and tabs have room limits, and German and Finnish run about 30% longer than English.
+
+### 8. Check
+
+- Run the scanner again. Anything it still flags must be something you can justify.
+- Validate the file syntax (JSON, YAML, XML, ICU), then run the project's lint, type check and tests.
+- Read the target top to bottom, out loud if you can. Each string should make sense on its own, and no two should say the same thing.
+
+### 9. Report
+
+- A before/after table of the changed strings, grouped by pattern.
+- What you left alone on purpose, and why.
+- Questions for facts you couldn't verify, for example: "Is '10,000+ teams' a real figure?"
 
 ## Core rules
 
 **Say the thing.**
-- Name the object and the action: "Delete 3 claims", not "Proceed". "Save member ID", not "Submit".
-- Use the product's real nouns, the ones the screen already uses, and use one word per concept. If it is a "batch" in one place, it is a "batch" everywhere, never "group", "bundle" or "submission set".
-- Prefer the specific number, name or date the screen knows: "17 of 29 ready", "Sent Dec 9", not "several items are ready".
-- Prefer the plain verb: use, help, make, start, show, send, fix, add, check, change. See the swap list in [references/patterns.md](references/patterns.md#swaps).
+- Name the action and the object: "Delete 3 files", not "Proceed"; "Save address", not "Submit".
+- Use the product's real nouns, one word per concept. If it's a "project" in one place, it's a "project" everywhere, never "workspace", "board" or "space" for the same thing.
+- Prefer the number, name or date the screen knows: "12 of 40 done", "Due Mar 3", not "several items" or "soon".
+- Prefer the plain verb: use, help, make, start, show, send, save, fix, add, check, change. See the swap list in [references/patterns.md](references/patterns.md#swaps).
 
-**Don't sell.** The person already has the product. Drop hype adjectives (seamless, powerful, robust, intuitive, effortless, cutting-edge), hype verbs (unlock, supercharge, elevate, empower, transform, revolutionize, unleash), and feature puffery ("your all-in-one hub for…").
+**Don't sell.** The person already has the product. Drop:
+- hype adjectives: seamless, powerful, robust, intuitive, effortless, cutting-edge;
+- hype verbs: unlock, supercharge, elevate, empower, transform, revolutionize, unleash;
+- feature puffery: "your all-in-one hub for…".
 
-**Don't cheer, apologise or chat.** No "Oops!", "Woohoo!", "Great job!", "You're all set!", "Hang tight!", "We're so sorry for any inconvenience". No "Let's…", "Ready to…?" or "Welcome back, Sam! 👋". State what happened and what is next. A success toast says what was done: "Batch B-2026-0150 created".
+Marketing pages may persuade, but with specific facts, not adjectives.
 
-**Don't hedge or pad.** Cut "simply", "just", "easily", "quickly", "please note that", "it's important to", "in order to", "at this time", "currently", "may", "might potentially", "feel free to", and "seamlessly". If something is conditional, say the condition.
+**Don't cheer, apologise or chat.**
+- No "Oops!", "Woohoo!", "Great job!", "You're all set!", "Hang tight!" or "We're so sorry for any inconvenience".
+- No "Let's…", no "Ready to…?" and no "Welcome back, Sam! 👋".
+- State what happened and what comes next. A success message says what was done: "Invoice sent to Acme Ltd".
+
+**Don't hedge or pad.**
+- Cut "simply", "just", "easily", "quickly", "please note that", "it's important to", "in order to", "at this time", "currently", "may potentially" and "feel free to".
+- If something is conditional, state the condition.
 
 **No AI sentence shapes.**
-- **"Not X, it's Y" contrasts.** Say Y.
-- **Triplets for rhythm.** "Fast, simple, and secure" becomes the one claim that is true and matters.
-- **Em-dash punchlines.** "Your data — protected." Use a full sentence, or a comma or period.
-- **Colon reveals.** "The result: zero errors." Use a sentence.
-- **Rhetorical questions in headings.** "Need help?" becomes "Help". "Ready to send?" becomes "Send the batch".
-- **Trailing summary clauses.** "…, making it easier than ever" or "…, ensuring a smooth experience". Delete them.
+- **"Not X, it's Y" contrasts:** say Y.
+- **Triplets for rhythm:** "Fast, simple, and secure" becomes the one claim that is true and matters.
+- **Em-dash punchlines:** "Your data — protected." Use a sentence, a comma or a period.
+- **Colon reveals:** "The result: zero errors." Use a sentence.
+- **Rhetorical questions as headings:** "Need help?" becomes "Help"; "Ready to publish?" becomes "Publish the post".
+- **Trailing summary clauses:** "…, making it easier than ever", "…, ensuring a smooth experience". Delete them.
 
 **Calm punctuation and case.**
-- No exclamation marks anywhere in interface text.
-- Sentence case for headings, buttons and labels.
-- No period on buttons, labels, headings, tooltips or single-phrase captions. Full sentences in body text and messages keep their periods.
-- No emoji in labels or headings.
-- Use straight quotes and apostrophes in code-facing strings, unless the catalogue already uses typographic ones consistently.
+- No exclamation marks in interface text.
+- Sentence case for headings, buttons and labels, unless the project's style says otherwise.
+- No period on buttons, labels, headings, tabs or single-phrase captions. Full sentences keep theirs.
+- No emoji as decoration in labels or headings.
 
-**Errors and warnings tell the reader three things:** what happened, why (if known and useful), and what they can do now. Don't blame the user, don't joke, and never say "Something went wrong" alone. If nothing was changed, say so. That is the sentence people most want after a failure.
+**Errors say three things:** what happened, why (when known and useful), and what the person can do now.
+- Never just "Something went wrong".
+- Don't blame the user and don't joke.
+- Say whether anything was saved, sent or charged.
 
-**Confirmations name the consequence.** The title is the question with the object ("Remove CLM-302 from this batch?"). The body says what changes and what doesn't. The confirm button repeats the verb ("Remove from batch"), never "OK", "Yes" or "Confirm".
+**Confirmations name the consequence.**
+- The title is the question with its object: "Delete the 'Q3 plan' board?"
+- The body says what changes, what doesn't, and whether it can be undone.
+- The confirm button repeats the verb ("Delete board"). Never "OK", "Yes" or "Confirm".
 
-**Length.**
+**Length limits.**
 - Buttons: 1–4 words.
 - Headings: one line.
 - Helper text and errors: one or two short sentences.
-- If a string needs a third sentence, the screen probably needs a different control, not more words.
+
+A string that needs a third sentence usually means the screen needs a different control, not more words.
 
 **Never cut:**
-- legal or compliance wording a person put there on purpose;
-- numbers and identifiers;
-- warnings about losing data, money, or sending something twice;
-- accessible names (`aria-label`, `alt`);
+- legal, consent, safety, financial or medical wording someone put there on purpose: flag it instead of rewriting;
+- numbers, identifiers and error codes;
+- warnings about losing data or money, or doing something twice: a plain rewrite keeps every fact in them;
+- accessible names (`aria-label`, `alt`, `contentDescription`, `accessibilityLabel`);
 - anything the person asked to keep.
 
-A plain-language rewrite of a safety warning must keep every fact in it.
+## When a rule seems wrong here
 
-## When a rule seems to conflict
-
-- **The product has a real, chosen voice** (a style guide, a brand book, a playful consumer app). Keep its voice and remove only the generic AI tells inside it. Playful is fine; generic is not.
-- **A word on the ban list is the domain's real term.** Keep it: "landscape" in a map app, "robust" in a statistics tool, "navigate" for actual navigation, "unlock" for a door lock. The list targets the habit, not the dictionary.
-- **Regulated copy** (consent, disclosures, medical or financial statements). Do not paraphrase it. Flag it for the person instead.
+- **A listed word is the domain's real term.** Keep it: "unlock" for a real lock or an unlocked account, "landscape" for orientation or in a maps app, "robust" in statistics, "navigate" for navigation, "magic link" for the login method, "Welcome" on a genuine first-run screen if the project's voice wants it. The lists target habits, not the dictionary.
+- **The project's style guide contradicts a rule.** Follow the guide and mention the conflict in the report.
+- **Regulated or contractual text.** Don't paraphrase it; point it out.
+- **Brand names and product names.** Keep their official casing and spelling.
 
 ## Files
 
-- [references/patterns.md](references/patterns.md) — the slop catalogue: every pattern with examples and the fix, plus Spanish patterns and the plain-verb swap list.
-- [references/ui-copy.md](references/ui-copy.md) — rules per element: buttons, headings, empty states, errors, confirmations, toasts, loading, forms, tooltips, onboarding and numbers.
-- [references/examples.md](references/examples.md) — before/after rewrites to calibrate against.
-- `scripts/scan-copy.mjs` — the scanner (Node 18+, no dependencies). Run `--self-test` to check that it works.
+- [references/patterns.md](references/patterns.md) — the slop catalogue: every pattern with examples and the fix, patterns in Spanish, French, German and Portuguese, and the plain-word swap list.
+- [references/ui-copy.md](references/ui-copy.md) — rules for each element: buttons, headings, empty states, errors, confirmations, success messages, loading, forms, tooltips, onboarding, notifications and emails, CLI output, and numbers and dates.
+- [references/examples.md](references/examples.md) — before/after rewrites across different kinds of product.
+- `scripts/scan-copy.mjs` — the scanner (Node 18+, no dependencies). `--self-test` checks that it works.

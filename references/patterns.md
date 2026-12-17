@@ -18,9 +18,9 @@ unlock, unleash, supercharge, turbocharge, elevate, empower, transform, revoluti
 
 | Slop | Plain |
 |---|---|
-| Unlock insights into your claims | See why claims were refused |
-| Supercharge your workflow with bulk actions | Change many claims at once |
-| Leverage templates to streamline notes | Start a note from a template |
+| Unlock insights into your sales | See which products sold most |
+| Supercharge your workflow with bulk actions | Edit many tasks at once |
+| Leverage templates to streamline reports | Start a report from a template |
 | Explore your dashboard | (delete — the dashboard is on screen) |
 
 ## 2. Hype adjectives and adverbs
@@ -55,11 +55,11 @@ seamless(ly), effortless(ly), powerful, robust, intuitive, innovative, cutting-e
 
 | Pattern | Examples | Fix |
 |---|---|---|
-| Cheering | Oops! · Uh-oh! · Whoops! · Yay! · Woohoo! · Great job! · Awesome! · Nice work! · You did it! · Perfect! · All done! 🎉 · You're all set! | State the result: "Saved", "3 claims sent" |
-| Greeting | Welcome back, Sam! 👋 · Hi there! · Hey friend · Good to see you again | Name the place or period: "Claims", "Today" |
-| Invitations | Let's get started · Let's dive in · Let's get you set up · Ready to…? · Shall we…? · Why not try…? | Name the first step: "Add your first patient" |
+| Cheering | Oops! · Uh-oh! · Whoops! · Yay! · Woohoo! · Great job! · Awesome! · Nice work! · You did it! · Perfect! · All done! 🎉 · You're all set! | State the result: "Saved", "3 invoices sent" |
+| Greeting | Welcome back, Sam! 👋 · Hi there! · Hey friend · Good to see you again | Name the place or period: "Inbox", "Today" |
+| Invitations | Let's get started · Let's dive in · Let's get you set up · Ready to…? · Shall we…? · Why not try…? | Name the first step: "Add your first product" |
 | Over-politeness | Please · Kindly · We're sorry for any inconvenience · We apologize for the trouble · Thank you for your patience · We appreciate your understanding | Drop it. Apologise only for a real failure the product caused, once, plainly |
-| Waiting chatter | Hang tight! · Sit back and relax · Working our magic · Just a moment… · Almost there! · Good things take time | "Loading claims…", "Sending 17 claims…" |
+| Waiting chatter | Hang tight! · Sit back and relax · Working our magic · Just a moment… · Almost there! · Good things take time | "Loading orders…", "Uploading 3 files…" |
 | Sycophancy and assistant tics | Certainly! · Absolutely! · Of course! · Great question! · I hope this helps · Feel free to… · Don't hesitate to… · Let me know if… · Happy to help | Delete |
 | "We're excited" | We're thrilled / excited / delighted to… · We've got you covered · We've got your back | Delete, or state the change |
 
@@ -67,7 +67,7 @@ seamless(ly), effortless(ly), powerful, robust, intuitive, innovative, cutting-e
 
 simply, just, easily, quickly, effortlessly, actually, basically, really, truly, very, extremely, incredibly, literally, honestly, genuinely, essentially, currently, at this time, in order to, as well as, please note that, note that, it's important to note, it's worth noting, keep in mind, be sure to, make sure to, don't forget to, you may want to, you might want to, consider, potentially, could possibly, may or may not, if needed, as needed, as appropriate, a variety of, various, a number of, several (when you know the count), in some cases, typically, generally, overall, ultimately, additionally, moreover, furthermore, notably, importantly, interestingly.
 
-**Fix:** delete it. If the hedge carries a real condition, state the condition: "If the payer has no ID, …".
+**Fix:** delete it. If the hedge carries a real condition, state the condition: "If the order hasn't shipped, …".
 
 "Simply" and "just" also insult the reader when the thing turns out not to be simple.
 
@@ -75,11 +75,11 @@ simply, just, easily, quickly, effortlessly, actually, basically, really, truly,
 
 | Shape | Example | Fix |
 |---|---|---|
-| Negative parallelism | It's not just a list, it's your command centre · Not X, but Y · Not only… but also… · No X, no Y, just Z | Say Y: "Every claim you can send today" |
+| Negative parallelism | It's not just a list, it's your command centre · Not X, but Y · Not only… but also… · No X, no Y, just Z | Say Y: "Every task due this week" |
 | Rule of three | Fast, simple, and secure · Track, manage, and optimize · Organize. Collaborate. Succeed. | Keep the one true, specific claim; drop the cadence |
 | Em-dash punchline | Your data — always protected · Batches — reimagined | A plain sentence, a comma, or a period |
-| Colon reveal | The result: fewer denials · Here's the thing: | A sentence: "Fewer claims come back" |
-| Rhetorical question heading | Need help? · Looking for something? · Want to learn more? · Ready to send? | A label: "Help", "Search", "Send the batch" |
+| Colon reveal | The result: fewer denials · Here's the thing: | A sentence: "Fewer orders are returned" |
+| Rhetorical question heading | Need help? · Looking for something? · Want to learn more? · Ready to send? | A label: "Help", "Search", "Publish the post" |
 | Trailing -ing summary | …, making it easier than ever · …, ensuring a smooth experience · …, empowering your team | Delete the tail |
 | Copula avoidance | serves as / stands as / acts as / functions as / boasts / features (meaning "has") | "is", "has" |
 | Throat-clearing | Here's what you need to know · In this section… · Below you'll find… · It turns out… | Delete; start with the content |
@@ -92,18 +92,18 @@ These need replacing with the specific case.
 
 | Generic | Specific |
 |---|---|
-| Something went wrong | The batch couldn't be created. Nothing has been changed. |
-| An error occurred. Please try again later. | The clearinghouse didn't answer. Try again in a few minutes; nothing was sent. |
-| Invalid input | Enter a date like 12/31/2026 |
-| No data available / Nothing here yet / It's quiet in here… | No claims are waiting to be sent |
-| Get started | Add your first patient |
-| Learn more (as a vague link) | How batches are numbered |
+| Something went wrong | Couldn't save the draft. Your changes are still here. |
+| An error occurred. Please try again later. | The payment service didn't respond. Nothing was charged. Try again in a few minutes. |
+| Invalid input | Enter a date like 31/12/2026 |
+| No data available / Nothing here yet / It's quiet in here… | No invoices yet. Invoices appear here once you bill a client. |
+| Get started | Add your first product |
+| Learn more (as a vague link) | How refunds work |
 | Click here | (link the words that say where it goes) |
-| Submit | Send 17 claims · Save member ID |
-| OK / Yes / Confirm (in a dialog) | The verb from the title: "Remove from batch" |
-| Are you sure? | Remove CLM-302 from this batch? |
-| Success! / Done! | Member ID saved |
-| Loading… (for long work) | Reading the payer list… |
+| Submit | Save changes · Send invoice · Create account |
+| OK / Yes / Confirm (in a dialog) | The verb from the title: "Delete board" |
+| Are you sure? | Delete the "Q3 plan" board? |
+| Success! / Done! | Changes saved · Invoice sent |
+| Loading… (for long work) | Generating report… |
 | Coming soon! | (remove the control, or say when and what) |
 
 ## 8. Formatting tells
@@ -118,7 +118,11 @@ These need replacing with the specific case.
 - Curly quotes mixed with straight quotes in the same catalogue.
 - Over-precise mock numbers (`$124,860.40` next to `$48,210`) or placeholder names (John Doe, Acme Inc., Lorem ipsum).
 
-## 9. Spanish (es) patterns
+## Other languages
+
+The same habits show up in every language, with local stock phrases. Fix them the same way: state the fact, name the action, drop the cheer and the hype. Write natively; never translate an English rewrite word for word, and keep the register (formal or informal) the locale already uses.
+
+### Spanish (es)
 
 The same habits, with their usual Spanish forms:
 
@@ -127,13 +131,51 @@ The same habits, with their usual Spanish forms:
 - **Hype:** potencia, impulsa, desbloquea, eleva, transforma, revoluciona, optimiza, aprovecha, sin problemas, sin esfuerzo, de forma fluida, fácilmente, rápidamente, potente, robusto, intuitivo, innovador, de vanguardia, todo en uno, mágico
 - **Over-politeness:** Por favor, …; Lamentamos las molestias; Disculpe las molestias; Gracias por su paciencia
 - **Generic lines:**
-  - Algo salió mal → No se pudo crear el lote. No se ha cambiado nada.
+  - Algo salió mal → No se pudo guardar el borrador. Tus cambios siguen aquí.
   - Ha ocurrido un error → (the specific failure)
-  - No hay datos disponibles → No hay reclamaciones por enviar
+  - No hay datos disponibles → Todavía no hay facturas
   - Haz clic aquí → (link the words that say where it goes)
-  - Enviar (alone) → Enviar 17 reclamaciones
+  - Enviar (alone) → Enviar factura
 - **Typography:** opening ¡ and ¿ always pair with their closing marks, but the fix is usually to drop the exclamation entirely. Use sentence case (Spanish never title-cases headings).
 - **Register:** keep the tú or usted the locale already uses throughout. Don't mix the two on one screen.
+
+### French (fr)
+
+- **Cheering and chat:** Oups ! · Super ! · Génial ! · Félicitations ! · Bon retour parmi nous ! · C'est parti ! · Allons-y · Vous êtes prêt ?
+- **Hype:** libérez, boostez, révolutionnez, sublimez, propulsez, optimisez, en toute simplicité, sans effort, fluide, puissant, intuitif, innovant, de pointe, tout-en-un, magique
+- **Over-politeness:** Veuillez nous excuser pour la gêne occasionnée · Merci de votre patience · N'hésitez pas à
+- **Generic lines:** Une erreur s'est produite · Une erreur inattendue est survenue · Aucune donnée disponible · Cliquez ici
+- **Typography:** French puts a (narrow) non-breaking space before `! ? : ;`. Keep it, but the fix is usually to drop the `!` itself.
+
+### German (de)
+
+- **Cheering and chat:** Hoppla! · Super! · Toll! · Glückwunsch! · Willkommen zurück! · Los geht's! · Bereit?
+- **Hype:** entfesseln, revolutionieren, nahtlos, mühelos, leistungsstark, intuitiv, innovativ, hochmodern, All-in-One, Next-Level, optimieren (as a vague benefit), entdecken Sie
+- **Over-politeness:** Wir entschuldigen uns für die Unannehmlichkeiten · Vielen Dank für Ihre Geduld · Zögern Sie nicht
+- **Generic lines:** Etwas ist schiefgelaufen · Ein unerwarteter Fehler ist aufgetreten · Keine Daten verfügbar · Hier klicken
+- **Register:** keep the Sie or du the product already uses. German strings run about 30% longer than English, so check that buttons still fit.
+
+### Portuguese (pt)
+
+- **Cheering and chat:** Ops! · Eba! · Oba! · Parabéns! · Bem-vindo de volta! · Vamos lá! · Bora começar? · Pronto para…?
+- **Hype:** desbloqueie, potencialize, turbine, eleve, revolucione, transforme, sem esforço, sem complicação, de forma fluida, poderoso, intuitivo, inovador, de ponta, tudo em um, mágico
+- **Over-politeness:** Pedimos desculpas pelo transtorno · Agradecemos a sua paciência · Fique à vontade para · Não hesite em
+- **Generic lines:** Algo deu errado · Ocorreu um erro inesperado · Nenhum dado disponível · Clique aqui
+- **Register:** pt-BR and pt-PT differ (você or tu, "tela" or "ecrã"). Write for the locale the file is for.
+
+### Any other language
+
+Look for the local versions of the same eight habits:
+1. cheering interjections;
+2. greetings;
+3. "let's" invitations;
+4. hype verbs and adjectives;
+5. apology formulas;
+6. hedging adverbs;
+7. generic error and empty lines;
+8. exclamation marks.
+
+The scanner's typography checks (exclamation marks, emoji, em dashes, title case) apply in every language.
 
 ## Swaps
 
@@ -163,7 +205,7 @@ Plain words for common inflated ones:
 | functionality | feature (or name it) |
 | solution | (name the thing) |
 | experience (as a noun) | (name the thing: the page, the form) |
-| content | (name it: notes, claims, files) |
+| content | (name it: posts, files, notes) |
 | insights | (name what is shown: refusal reasons, totals) |
 | navigate to | go to, open |
 | interact with | use, click, open |
@@ -172,4 +214,4 @@ Plain words for common inflated ones:
 | modify | change, edit |
 | remove permanently | delete |
 | proceed | continue (or the actual next verb) |
-| item(s) | (the product noun: claims, patients) |
+| item(s) | (the product noun: orders, tasks, files) |
